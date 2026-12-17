@@ -157,6 +157,10 @@ def est_equipe_en_vie(equipe):
     return False
 
 
+# selectionner_vague_aleatoire(monstres):
+    # importer random
+    # renvoyer un sample aléatoire parmis monstres
+
 def selectionner_monstre_aleatoire(monstres):
     import random
     return random.choice(monstres)
@@ -231,6 +235,41 @@ def monstre_attaque_equipe(monstre, equipe):
         "team": copy_team(equipe)
     })
     return evenements
+
+# effectuer_action(choix, personnage_choisi, monstres):
+    # evenements = []
+    # Si choix est 1
+        # evenements += attaquer(personnage_choisi, monstres)
+    
+    # return evenements
+
+# choisir_action(personnage_choisi, monstres):
+    # actions = ["Attaquer"]
+    # Afficher les actions
+    # Récupérer un choix valide parmis les actions disponibles
+
+    # evenements = effectuer_action(choix, personnage_choisi, monstres)
+
+    # Return evenements
+
+# choisir_personnage_action(personnages):
+    # Afficher les personnages
+    # choix = Récupérer un choix valide parmis les personnages
+    # Return choix
+
+# new lancer_vague(joueur, equipe, vague):
+    # tant que est_vague_en_vie(vague) et est_equipe_en_vie(equipe):
+        # evenement = []
+
+        # membres_en_vie = recuperer_membres_en_vie(equipe)
+        # personnage_choisi = choisir_personnage_action(membres_en_vie)
+
+        # action = choisir_action(personnage_choisi, monstres)
+        # evenements += action()
+
+        # afficher_evenements(evenements)
+
+    # return est_equipe_en_vie(equipe)
 
 
 def lancer_vague(joueur, equipe, monstre):
@@ -319,6 +358,11 @@ def afficher_evenements(player, evenements):
 
         sleep(2)
 
+
+# Refactoring: 
+# au lieu de monstre = selectionner_monstre
+# mettre vague = selectionner_vague_aleatoire(monstres)
+# victoire = lancer_vague(joueur, equipe, vague)
 
 def lancer_combat_a_mort(db, joueur, equipe):
     monstres = recuperer_monstres_db(db)
