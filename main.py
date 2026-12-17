@@ -236,10 +236,28 @@ def monstre_attaque_equipe(monstre, equipe):
     })
     return evenements
 
+
+# personnage_attaque_monstre(personnage, monstre):
+    # Si le personnage n'est pas en vie ou le monstre n'est pas en vie:
+        # return []
+
+    # evenements = []
+    # evenements.append({
+    #   "message": infliger_degat(personnage, monstre)
+    #   "monster": copy_entity(monstre)
+    #   "team": [copy_entity(personnage)]
+    # })
+
+    # return evenements
+
+# random_monstre_attaque_equipe(monstres, personnages):
+...
+
 # effectuer_action(choix, personnage_choisi, monstres):
     # evenements = []
     # Si choix est 1
-        # evenements += attaquer(personnage_choisi, monstres)
+        # monstre = choisir_monstre(monstres)
+        # evenements += attaquer(personnage_choisi, monstre)
     
     # return evenements
 
@@ -265,7 +283,10 @@ def monstre_attaque_equipe(monstre, equipe):
         # personnage_choisi = choisir_personnage_action(membres_en_vie)
 
         # action = choisir_action(personnage_choisi, monstres)
-        # evenements += action()
+        # evenements += action
+
+        # monstres_en_vie = recuperer_membres_en_vie(monstres)
+        # evenements += random_monstre_attaque_equipe(monstres_en_vie, membres_en_vie)
 
         # afficher_evenements(evenements)
 
