@@ -1,7 +1,7 @@
 import os
 from time import sleep
 
-from InquirerPy import inquirer
+from InquirerPy.prompts.list import ListPrompt
 from rich.align import Align
 from rich.columns import Columns
 from rich.console import Console
@@ -22,7 +22,7 @@ def error_message_choice():
 
 def get_valid_choice(message, options, error_message):
     clear_console()
-    choice = inquirer.select(
+    choice = ListPrompt(
         message=message,
         choices=options,
     ).execute()
@@ -70,6 +70,12 @@ def creer_team_panel(equipe):
         border_style="green",
         expand=True,
     )
+
+
+# creer_inventaire_panel(inventaire):
+#    renvoyer nouveau panel
+#        pour chaque item dans inventaire
+#            ajouter item et quantité au panel
 
 
 def creer_text_monstre(monstre):

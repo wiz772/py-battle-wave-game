@@ -3,7 +3,17 @@ import copy
 
 TEAM_SIZE = 3
 
+# class Inventaire:
+#   def __init__(self):
+#       self.items = []
 
+#   def add_items(self, item_name, quantity):
+#       ajouter l'item à l'iventaire
+
+#   def remove_items(self, item_name, quantity): 
+#      enlever l'item
+
+# self.inventaire = Inventaire()
 class Joueur:
     def __init__(self, name):
         self.name = name

@@ -105,23 +105,51 @@ def effectuer_action(choix, personnage_choisi, monstres):
         return action_attaquer(personnage_choisi, monstres)
     return []
 
+# consumer_objet():
+#    stats à effecter = item["stats"]
+#    joueur.stats += item["stats_add"]
+
+# choisir_objet(inventaire):
+#   afficher les objets dans l'inventaire
+#   choix = recuperer un choix valide parmi les objets
+#   return inventaire[choix - 1]
+
+# afficher_inventaire():
+#   ui. créer panel
+#   pour chaque item dans Inventaire de Joueur
+#     ajouter item et quantité au panel
+
+# ouvrir_inventaire():
+#    afficher l'inventaire du joueur
+#    afficher les options: Consommer un objet, Retour
 
 # choisir_action(personnage_choisi, monstres):
-#     actions = ["Attaquer"]
+#     actions = ["Attaquer", "Inventaire", "Sauvegarder la partie & Retour au menu"]
 #     Afficher les actions
 #     Recuperer un choix valide parmi les actions disponibles
-#     evenements = effectuer_action(choix, personnage_choisi, monstres)
-#     Return evenements
-def choisir_action(personnage_choisi, monstres):
-    actions = ["Attaquer"]
+#     Si choix est 1
+#         choisir personnage
+#         return effectuer l'action(perso choisi)
+#     Si choix est 2
+#         return ouvrir_inventaire    
+#     Si choix est 3
+#         return sauvegarder_partie_et_retour_menu
+#     Return []
+def choisir_action(equipe, monstres):
+    actions = ["Attaquer", "Inventaire", "Sauvegarder la partie & Retour au menu"]
+
     for i, action in enumerate(actions):
         print(f"{i + 1}. {action}")
-    choix = get_valid_choice(
-        f"Choisissez une action pour {personnage_choisi['name']}:",
-        actions,
-        error_message_choice,
-    )
-    return effectuer_action(choix, personnage_choisi, monstres)
+
+    choix = get_valid_choice("Choisissez une action :", actions, error_message_choice)
+    # 1 = attaquer, 2 = inventaire, 3 = sauvegarder la partie & retour au menu
+    if choix == 1:
+        personnage = choisir_personnage_action(recuperer_membres_en_vie(equipe))
+        return action_attaquer(personnage, monstres)
+    # elif choix == 2:
+        # ouvrir_inventaire()
+
+    return []
 
 
 # choisir_personnage_action(personnages):
@@ -150,10 +178,9 @@ def choisir_personnage_action(personnages):
 #     Retourner si l'equipe est en vie
 def lancer_vague(joueur, equipe, vague):
     evenements = []
+
     while est_equipe_en_vie(vague) and est_equipe_en_vie(equipe):
-        membres_en_vie = recuperer_membres_en_vie(equipe)
-        personnage_choisi = choisir_personnage_action(membres_en_vie)
-        evenements += choisir_action(personnage_choisi, vague)
+        evenements += choisir_action(equipe, vague)
 
         if est_equipe_en_vie(vague):
             monstres_en_vie = recuperer_membres_en_vie(vague)
@@ -162,6 +189,7 @@ def lancer_vague(joueur, equipe, vague):
 
         afficher_evenements(joueur, evenements)
         evenements.clear()
+
     return est_equipe_en_vie(equipe)
 
 
