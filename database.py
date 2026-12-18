@@ -6,6 +6,7 @@ import pymongo
 client = pymongo.MongoClient(os.getenv("MONGO_URL"))
 
 
+# Ouvrir la base de donnees
 def connect_db():
     return client["game"]
 

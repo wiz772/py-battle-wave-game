@@ -15,6 +15,7 @@ def clear_console():
     os.system("cls" if os.name == "nt" else "clear")
 
 
+# Afficher une erreur lorsque le choix est invalide
 def error_message_choice():
     print("Choix invalide, veuillez choisir une option valide")
 

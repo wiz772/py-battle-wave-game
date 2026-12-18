@@ -79,6 +79,7 @@ MENU = [
 ]
 
 
+# Recuperer un choix valide dans le menu
 def get_menu_choice():
     return get_valid_choice(
         create_menu_message(),

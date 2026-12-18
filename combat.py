@@ -16,10 +16,16 @@ from ui import (
 )
 
 
+# selectionner_monstre_aleatoire(monstres):
+#     importer random
+#     renvoyer un monstre choisi aleatoirement
 def selectionner_monstre_aleatoire(monstres):
     return random.choice(monstres)
 
 
+# selectionner_vague_aleatoire(monstres):
+#     importer random
+#     renvoyer un sample aleatoire parmi les monstres
 def selectionner_vague_aleatoire(monstres):
     return copy_team(random.sample(monstres, min(3, len(monstres))))
 
@@ -28,6 +34,9 @@ def choose_target_in_team(equipe):
     return random.choice(equipe)
 
 
+# equipe_attaque_monstre(membres_en_vie, monstre):
+#     Pour chaque membre de l'equipe en vie
+#         attaquer le monstre
 def equipe_attaque_monstre(membres_en_vie, monstre):
     evenements = []
     for membre in membres_en_vie:
@@ -40,6 +49,9 @@ def equipe_attaque_monstre(membres_en_vie, monstre):
     return evenements
 
 
+# monstre_attaque_equipe(monstre, equipe):
+#     selectionner une cible parmi les membres en vie
+#     attaquer la cible
 def monstre_attaque_equipe(monstre, equipe):
     evenements = []
     if not est_entite_en_vie(monstre):
@@ -55,6 +67,17 @@ def monstre_attaque_equipe(monstre, equipe):
     return evenements
 
 
+# personnage_attaque_monstre(personnage, monstre):
+#     Si le personnage n'est pas en vie ou le monstre n'est pas en vie:
+#         return []
+#
+#     evenements = []
+#     evenements.append({
+#         "message": infliger_degat(personnage, monstre)
+#         "monster": copy_entity(monstre)
+#         "team": [copy_entity(personnage)]
+#     })
+#     return evenements
 def personnage_attaque_monstre(personnage, monstre):
     if not est_entite_en_vie(personnage) or not est_entite_en_vie(monstre):
         return []
@@ -71,12 +94,24 @@ def action_attaquer(personnage_choisi, monstres):
     return personnage_attaque_monstre(personnage_choisi, monstre)
 
 
+# effectuer_action(choix, personnage_choisi, monstres):
+#     evenements = []
+#     Si choix est 1
+#         monstre = choisir_monstre(monstres)
+#         evenements += attaquer(personnage_choisi, monstre)
+#     return evenements
 def effectuer_action(choix, personnage_choisi, monstres):
     if choix == 1:
         return action_attaquer(personnage_choisi, monstres)
     return []
 
 
+# choisir_action(personnage_choisi, monstres):
+#     actions = ["Attaquer"]
+#     Afficher les actions
+#     Recuperer un choix valide parmi les actions disponibles
+#     evenements = effectuer_action(choix, personnage_choisi, monstres)
+#     Return evenements
 def choisir_action(personnage_choisi, monstres):
     actions = ["Attaquer"]
     for i, action in enumerate(actions):
@@ -89,6 +124,10 @@ def choisir_action(personnage_choisi, monstres):
     return effectuer_action(choix, personnage_choisi, monstres)
 
 
+# choisir_personnage_action(personnages):
+#     Afficher les personnages
+#     choix = Recuperer un choix valide parmi les personnages
+#     Return choix
 def choisir_personnage_action(personnages):
     for i, personnage in enumerate(personnages):
         print(f"{i + 1}. {create_perso_message(personnage)}")
@@ -100,6 +139,15 @@ def choisir_personnage_action(personnages):
     return personnages[choix - 1]
 
 
+# lancer_vague(joueur, equipe, vague):
+#     Tant que la vague et l'equipe sont en vie
+#         Recuperer les membres de l'equipe en vie
+#         Choisir un personnage pour effectuer une action
+#         Effectuer l'action
+#         Choisir un monstre aleatoire
+#         Faire attaquer le monstre l'equipe
+#         Afficher les evenements
+#     Retourner si l'equipe est en vie
 def lancer_vague(joueur, equipe, vague):
     evenements = []
     while est_equipe_en_vie(vague) and est_equipe_en_vie(equipe):
@@ -117,6 +165,10 @@ def lancer_vague(joueur, equipe, vague):
     return est_equipe_en_vie(equipe)
 
 
+# Refactoring:
+# au lieu de monstre = selectionner_monstre
+# mettre vague = selectionner_vague_aleatoire(monstres)
+# victoire = lancer_vague(joueur, equipe, vague)
 def lancer_combat_a_mort(db, joueur, equipe):
     from database import recuperer_monstres_db
 

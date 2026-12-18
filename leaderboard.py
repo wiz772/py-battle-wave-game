@@ -6,6 +6,9 @@ from database import get_score_db
 TOP_SCORES_COUNT = 3
 
 
+# Recuperer les scores
+# Trier les scores
+# Recuperer les 3 plus grands scores
 def get_sorted_scores(list_scores):
     return sorted(list_scores, key=lambda x: x["waves"], reverse=True)
 
