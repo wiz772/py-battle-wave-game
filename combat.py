@@ -1,0 +1,130 @@
+import random
+
+from models import (
+    copy_entity,
+    copy_team,
+    est_entite_en_vie,
+    est_equipe_en_vie,
+    infliger_degats,
+    recuperer_membres_en_vie,
+)
+from ui import (
+    afficher_evenements,
+    create_perso_message,
+    error_message_choice,
+    get_valid_choice,
+)
+
+
+def selectionner_monstre_aleatoire(monstres):
+    return random.choice(monstres)
+
+
+def selectionner_vague_aleatoire(monstres):
+    return copy_team(random.sample(monstres, min(3, len(monstres))))
+
+
+def choose_target_in_team(equipe):
+    return random.choice(equipe)
+
+
+def equipe_attaque_monstre(membres_en_vie, monstre):
+    evenements = []
+    for membre in membres_en_vie:
+        if est_entite_en_vie(monstre):
+            evenements.append({
+                "message": infliger_degats(membre, monstre),
+                "team": copy_team(membres_en_vie),
+                "monster": copy_entity(monstre),
+            })
+    return evenements
+
+
+def monstre_attaque_equipe(monstre, equipe):
+    evenements = []
+    if not est_entite_en_vie(monstre):
+        return evenements
+
+    membres_en_vie = recuperer_membres_en_vie(equipe)
+    target = choose_target_in_team(membres_en_vie)
+    evenements.append({
+        "message": infliger_degats(monstre, target),
+        "monster": copy_entity(monstre),
+        "team": copy_team(equipe),
+    })
+    return evenements
+
+
+def personnage_attaque_monstre(personnage, monstre):
+    if not est_entite_en_vie(personnage) or not est_entite_en_vie(monstre):
+        return []
+
+    return [{
+        "message": infliger_degats(personnage, monstre),
+        "monster": copy_entity(monstre),
+        "team": [copy_entity(personnage)],
+    }]
+
+
+def action_attaquer(personnage_choisi, monstres):
+    monstre = selectionner_monstre_aleatoire(monstres)
+    return personnage_attaque_monstre(personnage_choisi, monstre)
+
+
+def effectuer_action(choix, personnage_choisi, monstres):
+    if choix == 1:
+        return action_attaquer(personnage_choisi, monstres)
+    return []
+
+
+def choisir_action(personnage_choisi, monstres):
+    actions = ["Attaquer"]
+    for i, action in enumerate(actions):
+        print(f"{i + 1}. {action}")
+    choix = get_valid_choice(
+        f"Choisissez une action pour {personnage_choisi['name']}:",
+        actions,
+        error_message_choice,
+    )
+    return effectuer_action(choix, personnage_choisi, monstres)
+
+
+def choisir_personnage_action(personnages):
+    for i, personnage in enumerate(personnages):
+        print(f"{i + 1}. {create_perso_message(personnage)}")
+    choix = get_valid_choice(
+        "Choisissez un personnage pour effectuer une action: ",
+        [create_perso_message(p) for p in personnages],
+        error_message_choice,
+    )
+    return personnages[choix - 1]
+
+
+def lancer_vague(joueur, equipe, vague):
+    evenements = []
+    while est_equipe_en_vie(vague) and est_equipe_en_vie(equipe):
+        membres_en_vie = recuperer_membres_en_vie(equipe)
+        personnage_choisi = choisir_personnage_action(membres_en_vie)
+        evenements += choisir_action(personnage_choisi, vague)
+
+        if est_equipe_en_vie(vague):
+            monstres_en_vie = recuperer_membres_en_vie(vague)
+            monstre = selectionner_monstre_aleatoire(monstres_en_vie)
+            evenements += monstre_attaque_equipe(monstre, equipe)
+
+        afficher_evenements(joueur, evenements)
+        evenements.clear()
+    return est_equipe_en_vie(equipe)
+
+
+def lancer_combat_a_mort(db, joueur, equipe):
+    from database import recuperer_monstres_db
+
+    monstres = recuperer_monstres_db(db)
+    joueur.actual_wave = 1
+    while est_equipe_en_vie(equipe):
+        vague = selectionner_vague_aleatoire(monstres)
+        victoire = lancer_vague(joueur, equipe, vague)
+        if victoire:
+            joueur.actual_wave += 1
+    return joueur.actual_wave
