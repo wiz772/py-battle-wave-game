@@ -76,7 +76,13 @@ def creer_team_panel(equipe):
 #    renvoyer nouveau panel
 #        pour chaque item dans inventaire
 #            ajouter item et quantité au panel
-
+def creer_inventaire_panel(inventaire):
+    return Panel(
+        "\n".join(f"{item['name']} - Quantité: {item['quantity']}" for item in inventaire),
+        title="Inventaire",
+        border_style="yellow",
+        expand=True,
+    )
 
 def creer_text_monstre(monstre):
     return f"{monstre['name']} - HP: {monstre['pv']}"
